@@ -3,7 +3,7 @@
 
 # imports
 from plotly.graph_objects import Scatter, Figure
-
+ 
 ### NE PAS MODIFIER ###
 def syr_plot(lsyr):
     title = "Syracuse" + " (n = " + str(lsyr[0]) + " )"
@@ -31,9 +31,13 @@ def syracuse_l(n):
     Returns:
         list: la suite de Syracuse de source n
     """
-
-    # votre code ici 
-    l = [ ]
+    l = [ n]
+    while n != 1 :
+        if n % 2 == 0 :
+            n = n // 2
+        else :
+            n= n * 3 + 1
+        l.append(n)
     return l
 
 def temps_de_vol(l):
@@ -45,11 +49,7 @@ def temps_de_vol(l):
     Returns:
         int: le temps de vol
     """
-    
-    # votre code ici
-
-    n = 0
-    return n
+    return len(l)-1
 
 def temps_de_vol_en_altitude(l):
     """Retourne le temps de vol en altitude d'une suite de Syracuse
@@ -61,9 +61,11 @@ def temps_de_vol_en_altitude(l):
         int: le temps de vol en altitude
     """
 
-    # votre code ici
-
-    n = 0
+    n0 = l[0]
+    for i in range(1,len(l)):
+        if l[i] < n0 :
+            n= i-1
+            break
     return n
 
 
@@ -76,10 +78,8 @@ def altitude_maximale(l):
     Returns:
         int: l'altitude maximale
     """
-    
-    # votre code ici
-    
     n = 0
+    n = max(l)
     return n
 
 
@@ -87,7 +87,7 @@ def altitude_maximale(l):
 
 
 def main():
-
+    """permet de creer le graphique syracuse"""
     # vos appels à la fonction secondaire ici
     lsyr = syracuse_l(15)
     syr_plot(lsyr)
